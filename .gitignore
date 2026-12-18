@@ -1,0 +1,48 @@
+# Environment
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Model outputs and serialized files
+*.pkl
+*.joblib
+*.h5
+*.onnx
+
+# Dataset files
+data/
+*.parquet
+*.csv
+
+# Generated outputs
+outputs/
+results/
