@@ -87,12 +87,16 @@ def train_geographical_task(species, drug):
     target = features.pop("target")
     country = phenotype_subset["country"]
     rows = []
+    count = 0
 
     # Hold out each country in turn
     for held_out_country, country_size in country.value_counts().items():
 
         if country_size < MIN_TEST:
             continue
+        if count >= 3:
+            print("country limit reached")
+            break
 
         test_mask = country == held_out_country
 
@@ -124,7 +128,8 @@ def train_geographical_task(species, drug):
         X_test = X_test[selected_features]
 
         fitted_models = {}
-
+        count += 1
+        
         # Train each model
         for name, model in MODELS_TO_TRAIN.items():
 
